@@ -1,25 +1,14 @@
 # -------------------------------------------------
-# Dockerfile officiel pour déployer Ollama sur Render
+# Ollama officiel – la façon la plus simple
 # -------------------------------------------------
-FROM ubuntu:22.04
+FROM ollama/ollama:latest
 
-# Install dependencies
-RUN apt-get update && apt-get install -y \
-    curl \
-    wget \
-    gnupg \
-    ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install Ollama (official script)
-RUN curl -fsSL https://ollama.com/install.sh | sh
-
-# (Optionnel) Pull le modèle que vous utiliserez.
-# Example: llama3.2 1 B – vous pouvez changer le modèle plus tard.
-RUN ollama pull llama3.2:1b
-
-# Expose the port Ollama listens on
+# Expose le port d’Ollama (Render fera le mapping HTTPS automatiquement)
 EXPOSE 11434
 
-# Run Ollama server
-CMD ["ollama","serve"]
+# (Optionnel) Pull du modèle au moment du build
+# Remplacez par le modèle que vous voulez
+RUN ollama pull llama3.2:1b
+
+# Le conteneur démarre déjà le serveur Ollama (entrypoint intégré)
+# Aucun CMD supplémentaire nécessaire
